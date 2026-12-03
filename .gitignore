@@ -1,0 +1,4 @@
+# Lidar mosaics and point clouds are re-downloaded from USGS on demand (too large for git)
+data/*.tif
+data/laz/
+__pycache__/
