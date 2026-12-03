@@ -26,8 +26,8 @@ panel still uses OpenSkiMap's own scale so it matches openskimap.org. The rule l
   `api.openskimap.org/features/openskimap/<id>.geojson`, graded the way openskimap.org does it
   (`openskimap_method.py`): one grade per ~25 m step, then neighbouring steps merged in pairs,
   keeping the harder grade, until at most 50 remain.
-- **Updated panel, default**: a 10 m window sliding 1 m at a time. Each metre of the run is
-  graded by the drop across the 10 m centred on it (clamped to a full 10 m at both ends),
+- **Updated panel, default**: a 25 m window sliding 1 m at a time (`WINDOW` in `build_area.py`). Each metre of the run is
+  graded by the drop across the 25 m centred on it (clamped to a full 25 m at both ends),
   with elevation read from the raw 1 m lidar along OpenSkiMap's run line. No merging.
 - **Fall line at the line**: slope magnitude of the lidar after a Gaussian blur (σ 2.5 m),
   every 5 m along the line.

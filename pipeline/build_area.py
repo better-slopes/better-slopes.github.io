@@ -25,6 +25,7 @@ WEST_LIMIT = -106.13                                     # Copper Mountain runs 
 PROJECT = 'CO_Central_Western_2016'                      # newest USGS 1 m survey over Breckenridge
 MAP_RES = 2.5                                            # metres per pixel of the trail-map image
 CHUNK = 25
+WINDOW = 25.0                                            # lidar grading: sliding window length (m), 1 m stride
 
 # Updated grading scale (project rule): OpenSkiMap's North American downhill scale, plus Red at 75%+.
 UPDATED_SCALE = [(5, 'grey'), (25, 'green'), (40, 'blue'), (75, 'black'), (math.inf, 'red')]
@@ -124,9 +125,9 @@ def line_run(f):
     if not have_osm:
         scale = 1.0
         osm_cls = None
-    # lidar: sliding 10 m window, 1 m stride
+    # lidar: sliding WINDOW-metre window, 1 m stride (stored under the key 'l10' for history)
     dh = np.r_[np.arange(0, Ld, 0.5), Ld]; ph = np.array([ln.interpolate(s).coords[0] for s in dh]); zh = samp(A, *ph.T)
-    zf = lambda m: np.interp(m, dh, zh); w = min(10.0, Ld)
+    zf = lambda m: np.interp(m, dh, zh); w = min(WINDOW, Ld)
     def win(c):
         lo = np.clip(c - w / 2, 0, max(Ld - w, 0)); hi = np.minimum(lo + w, Ld)
         return np.abs(zf(lo) - zf(hi)) / np.maximum((hi - lo) * scale, 1e-6) * 100
@@ -192,7 +193,7 @@ lift_out = []
 for r in lifts:
     c = np.array(r['geo']['coordinates']); x, y = t.transform(c[:, 0], c[:, 1]); mx, my = tomap(x, y)
     lift_out.append(dict(name=r['name'], cls=r['cls'], pts=[[float(a), float(b)] for a, b in zip(mx, my)]))
-meta = dict(W=MW, H=MH, res=MAP_RES, origin=[X0, Y1], crs='EPSG:26913', ski_area='Breckenridge Ski Resort', project=PROJECT,
+meta = dict(W=MW, H=MH, res=MAP_RES, window=WINDOW, origin=[X0, Y1], crs='EPSG:26913', ski_area='Breckenridge Ski Resort', project=PROJECT,
             scale=[list(s) if s[0] != math.inf else [None, s[1]] for s in UPDATED_SCALE])
 json.dump(dict(meta=meta, runs=index, lifts=lift_out), open(f'{outdir}/index.json', 'w'), separators=(',', ':'))
 print('runs', len(index), 'line', len(details), 'chunks', math.ceil(len(details) / CHUNK), 'lifts', len(lift_out))

@@ -65,10 +65,10 @@ def along(step):
     g=[abs(z[i]-z[i+1])/(x[i+1]-x[i])*100 for i in range(len(x)-1)]
     return p,x,z,g
 p5,d5,z5,g5=along(5.0)
-# 10 m window sliding 1 m at a time: each 1 m piece of the run gets the grade across the 10 m centred on it
+# 25 m window sliding 1 m at a time: each 1 m piece of the run gets the grade across the 25 m centred on it
 Ld=ln.length; dh=np.r_[np.arange(0,Ld,0.5),Ld]; ph=np.array([ln.interpolate(s_).coords[0] for s_ in dh]); zh=samp(A,*ph.T)
 zf=lambda m:np.interp(m,dh,zh)
-def win_grade(c,w=10.0):
+def win_grade(c,w=25.0):
     lo=np.clip(c-w/2,0,max(Ld-w,0)); hi=np.minimum(lo+w,Ld); return np.abs(zf(lo)-zf(hi))/((hi-lo)*scale)*100
 x1=np.r_[np.arange(0,Ld,1.0),Ld]; c1m=(x1[:-1]+x1[1:])/2
 gsl=win_grade(c1m); csl=[gcls(g) for g in gsl]; z1=zf(x1)

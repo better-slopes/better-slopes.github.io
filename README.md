@@ -4,7 +4,7 @@ https://better-slopes.github.io/
 
 A clickable trail map of Breckenridge. Every downhill run is drawn on USGS 1 m lidar relief;
 click one to compare OpenSkiMap's slope colours with the same elevation data graded with a
-10 m window that slides 1 m at a time.
+25 m window that slides 1 m at a time.
 
 Colour scale (grade = drop ÷ distance): Grey under 5% · Green 5–25% · Blue 25–40% ·
 Black 40–75% · Red 75% and over.

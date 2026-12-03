@@ -84,8 +84,8 @@ ul.notes li{margin-bottom:6px;max-width:80ch}
 </style></head><body>
 
 <header class="top">
-  <h1>Breckenridge, run by run: on the same 2016 lidar, the steepest pitches are a median 2.5° steeper than OpenSkiMap shows.</h1>
-  <p class="lede">Every downhill run on OpenSkiMap's Breckenridge map, drawn on USGS 1 m lidar relief. Click a run to compare OpenSkiMap's slope colours with the updated view: the same elevation data graded with a 10 m window that slides 1 m at a time. OpenSkiMap's stored elevations match the lidar to within 2.8 m on every run (1.0 m median). The difference comes from grading, not data.</p>
+  <h1>Breckenridge, run by run: graded over the same 25 m, the 2016 lidar and OpenSkiMap agree on the steepest pitch to within 2° on 198 of 220 runs.</h1>
+  <p class="lede">Every downhill run on OpenSkiMap's Breckenridge map, drawn on USGS 1 m lidar relief. Click a run to compare OpenSkiMap's slope colours with the updated view: the same elevation data graded with a 25 m window that slides 1 m at a time. OpenSkiMap's stored elevations match the lidar to within 2.8 m on every run (1.0 m median). What differences remain come from how the grades are cut: OpenSkiMap's fixed 25 m steps, merged in pairs, against a window that slides 1 m at a time.</p>
   <div class="ctl">
     <div class="search"><input id="q" type="search" placeholder="Find a run" aria-label="Find a run" autocomplete="off"><div class="sugg" id="sugg" role="listbox"></div></div>
     <div class="seg" role="group" aria-label="Colour runs by" id="cmode"><button data-c="rating" aria-pressed="true">OpenSkiMap rating</button><button data-c="osm" aria-pressed="false">OpenSkiMap slope</button><button data-c="upd" aria-pressed="false">Lidar slope</button></div>
@@ -107,7 +107,7 @@ ul.notes li{margin-bottom:6px;max-width:80ch}
       <p class="note" id="dMeta" style="margin-top:6px"></p>
       <div class="figs" id="dFigs"></div>
       <div id="lineView">
-        <div class="seg" role="group" aria-label="Updated slope measure" style="margin-bottom:10px"><button data-m="l10" aria-pressed="true">Sliding 10 m</button><button data-m="fc" aria-pressed="false">Fall line at the line</button><button data-m="fall" aria-pressed="false">Steepest within 12 m</button></div>
+        <div class="seg" role="group" aria-label="Updated slope measure" style="margin-bottom:10px"><button data-m="l10" aria-pressed="true">Sliding 25 m</button><button data-m="fc" aria-pressed="false">Fall line at the line</button><button data-m="fall" aria-pressed="false">Steepest within 12 m</button></div>
         <div class="sbs">
           <div class="pan"><h3>OpenSkiMap</h3><p class="sub">Its stored profile, 25 m steps, merged in pairs</p><div class="fig" id="pO"><svg></svg><div class="tip"></div></div><div class="mix" id="mO"></div><p class="stat" id="tO"></p></div>
           <div class="pan"><h3>Updated</h3><p class="sub" id="subL"></p><div class="fig" id="pL"><svg></svg><div class="tip"></div></div><div class="mix" id="mL"></div><p class="stat" id="tL"></p></div>
@@ -128,7 +128,7 @@ ul.notes li{margin-bottom:6px;max-width:80ch}
 
 <section class="band"><div class="wrap">
   <h2>All runs</h2>
-  <p>Steepest values are the largest grade anywhere on the run: OpenSkiMap's 25 m steps against the sliding 10 m window on the lidar. Click a heading to sort and a row to open the run.</p>
+  <p>Steepest values are the largest grade anywhere on the run: OpenSkiMap's 25 m steps against the sliding 25 m window on the lidar. Click a heading to sort and a row to open the run.</p>
   <input class="filter" id="f" type="search" placeholder="Filter by name or rating" aria-label="Filter runs">
   <div class="scroll"><table id="tbl"><thead><tr><th><button data-s="name">Run</button></th><th><button data-s="rating">Rating</button></th><th class="n"><button data-s="len">Length</button></th><th class="n hide-s"><button data-s="vert">Vertical</button></th><th class="n"><button data-s="osm">OpenSkiMap steepest</button></th><th class="n"><button data-s="upd">Lidar steepest</button></th><th class="n"><button data-s="diff">Difference</button></th></tr></thead><tbody></tbody></table></div>
 </div></section>
@@ -138,7 +138,7 @@ ul.notes li{margin-bottom:6px;max-width:80ch}
   <ul class="notes">
     <li>Runs and their elevation profiles come from OpenSkiMap's API, looked up by OSM way. Runs drawn here: <span id="nCount"></span>. OpenSkiMap links <span id="nLinked"></span> of them to Breckenridge; the rest are Breckenridge terrain (Imperial, the Peak 6–10 bowls and chutes) that OpenSkiMap leaves without a ski area. They are marked "not linked".</li>
     <li>OpenSkiMap's colours are reproduced with its own method, ported from its source code: about 25 m steps, then neighbouring steps merged in pairs, keeping the harder grade.</li>
-    <li>Updated view: elevation read from the raw 1 m lidar along OpenSkiMap's run line; each metre graded by the drop across the 10 m centred on it. "Fall line at the line" blurs the lidar over about 5 m and takes the steepest direction. "Steepest within 12 m" is the steepest ground within 12 m either side, an upper bound rather than where people ski.</li>
+    <li>Updated view: elevation read from the raw 1 m lidar along OpenSkiMap's run line; each metre graded by the drop across the 25 m centred on it. "Fall line at the line" blurs the lidar over about 5 m and takes the steepest direction. "Steepest within 12 m" is the steepest ground within 12 m either side, an upper bound rather than where people ski.</li>
     <li>Red (75% and over) is this project's rule. The OpenSkiMap views keep OpenSkiMap's own scale, so they match openskimap.org.</li>
     <li>Lidar: USGS 3DEP 1 m DEM, project CO_Central_Western_2016, flown in 2016 (the top of Wirepatch on 8 September). It is bare ground, so it shows neither the snow surface nor any regrading since 2016. Lifts come from OpenStreetMap via Overture Maps (November 2026).</li>
   </ul>
@@ -159,7 +159,7 @@ let IDX=null,META=null,RUNS=[],BYID={},cmode='rating',mode='l10',SEL=null,DET=nu
 const LEG={rating:[['g','Green: easy'],['b','Blue: intermediate'],['k','Black: advanced, expert'],['o','Orange: extreme']],
  osm:[['y','Grey <5%'],['g','Green 5–25%'],['b','Blue 25–40%'],['k','Black 40–100%'],['o','Orange 100%+']],
  upd:[['y','Grey <5%'],['g','Green 5–25%'],['b','Blue 25–40%'],['k','Black 40–75%'],['r','Red 75%+']]};
-const setLeg=()=>{$('#lg').innerHTML=LEG[cmode].map(([k,l])=>'<span><i style="background:'+CC[k]+'"></i>'+l+'</span>').join('')+(cmode==='upd'?'<span>Lidar, sliding 10 m</span>':cmode==='osm'?'<span>OpenSkiMap, 25 m steps</span>':'')};
+const setLeg=()=>{$('#lg').innerHTML=LEG[cmode].map(([k,l])=>'<span><i style="background:'+CC[k]+'"></i>'+l+'</span>').join('')+(cmode==='upd'?'<span>Lidar, sliding 25 m</span>':cmode==='osm'?'<span>OpenSkiMap, 25 m steps</span>':'')};
 // ---------------- map
 const svg=$('#svg'),mw=$('#mw');let vb=null,full=null;
 // Pan/zoom: while a gesture runs, move the already-drawn map with a CSS transform (cheap, GPU);
@@ -230,7 +230,7 @@ function showTip(e,h){if(mw.classList.contains('drag'))return;mtip.innerHTML=h;m
 function moveTip(e){const r=mw.getBoundingClientRect();mtip.style.left=Math.min(e.clientX-r.left+14,r.width-mtip.offsetWidth-6)+'px';mtip.style.top=(e.clientY-r.top+14)+'px'}
 function hideTip(){mtip.style.display='none'}
 // ---------------- run sheet
-const MODES={l10:'USGS 1 m lidar, each metre graded across the 10 m centred on it',fc:'USGS 1 m lidar, steepest direction at the line, every 5 m',fall:'USGS 1 m lidar, steepest ground within 12 m either side, every 5 m'};
+const MODES={l10:'USGS 1 m lidar, each metre graded across the 25 m centred on it',fc:'USGS 1 m lidar, steepest direction at the line, every 5 m',fall:'USGS 1 m lidar, steepest ground within 12 m either side, every 5 m'};
 const updSeries=()=>{const d=DET,m=d[mode];if(mode==='l10'){const n=d.l10.y.length,xs=d.l10.y.map((_,i)=>Math.min(i,d.l10.L)*d.l10.scale);return{x:xs,y:d.l10.y,c:d.l10.c,g:d.l10.g}}return{x:d.d5,y:d.z5,c:m.c,g:m.g}};
 const Lx=()=>DET.osm?DET.osm.x[DET.osm.x.length-1]:DET.d5[DET.d5.length-1];
 const yAxis=()=>{const ys=(DET.osm?DET.osm.y:[]).concat(DET.d5.length?DET.z5:[]),top=Math.max(...ys),bot=Math.min(...ys),r=Math.max(top-bot,10),st=r>250?100:r>120?50:r>50?25:10,lo=Math.floor((bot-r*0.04)/st)*st,hi=Math.ceil((top+r*0.04)/st)*st,t=[];for(let v=lo;v<=hi;v+=st)t.push(v);return{lo,hi,t}};
@@ -280,8 +280,8 @@ c1.onpointerleave=()=>{tip1.style.display='none';$('#xh1').style.display='none';
 new ResizeObserver(drawG).observe(c1);
 const CN2L={y:'grey',g:'green',b:'blue',k:'black',r:'red',o:'orange'};
 function noteFor(){const S=SEL.st,m=S[mode],o=S.osm;let t='';
- if(mode==='l10')t='Each metre is graded by the drop across the 10 m centred on it, with no merging. The steepest pitch is '+dg(m.maxdeg)+(o?' against OpenSkiMap\'s '+dg(o.maxdeg):'')+', about '+nf(m.at)+' m down.'+(m.at>=SEL.len-12?' That is in the last 10 m of the run, which OpenSkiMap\'s final 25 m step averages out.':'');
- else if(mode==='fc')t='Grade in the steepest direction at each point of the line. The steepest point is '+dg(m.maxdeg)+'. Where this matches the sliding 10 m view, the mapped line follows the fall line.';
+ if(mode==='l10')t='Each metre is graded by the drop across the 25 m centred on it, with no merging. The steepest pitch is '+dg(m.maxdeg)+(o?' against OpenSkiMap\'s '+dg(o.maxdeg):'')+', about '+nf(m.at)+' m down.'+(m.at>=SEL.len-25?' That is in the run\'s last 25 m.':'');
+ else if(mode==='fc')t='Grade in the steepest direction at each point of the line. The steepest point is '+dg(m.maxdeg)+'. Where this matches the sliding 25 m view, the mapped line follows the fall line.';
  else t='The steepest ground anywhere within 12 m either side of the line: '+dg(m.maxdeg)+', about '+nf(m.at)+' m down. An upper bound: it can pick up trail edges and cliffs beside the run.';
  if(o){const dif=[];for(const k of ORD){const L=CN2L[k],d=(o.share[L]||0)-(m.share[L]||0);if(Math.abs(d)>=15)dif.push('about '+nf(Math.abs(d))+' m '+(d>0?'more ':'less ')+CN[k])}t+=dif.length?' Compared with this view, OpenSkiMap shows '+dif.join(', ')+'.':' The colour lengths match to within 15 m.'}
  if(m.max>=75)t+=' Red marks grades of 75% and over (37°+), which OpenSkiMap would show as Black or Orange.';
@@ -289,7 +289,7 @@ function noteFor(){const S=SEL.st,m=S[mode],o=S.osm;let t='';
 function renderSheet(){if(!SEL)return;const r=SEL,S=r.st;$('#empty').hidden=true;$('#det').hidden=false;
  $('#dName').innerHTML=esc(nm(r))+(r.linked?'':'<span class="flag">not linked to Breckenridge in OpenSkiMap</span>');
  if(r.kind==='line'){$('#dMeta').textContent='OpenSkiMap rating: '+(RN[r.rating]||r.rating)+'. '+nf(r.len)+' m, '+nf(r.top)+' → '+nf(r.bot)+' m. OSM '+r.way.join(', ')+'.';
-  $('#dFigs').innerHTML=[[S.osm?Math.round(S.osm.maxdeg)+'°':'–','OpenSkiMap steepest 25 m step'+(S.osm?' ('+Math.round(S.osm.max)+'%)':'')],[Math.round(S.l10.maxdeg)+'°','Steepest 10 m on the lidar ('+Math.round(S.l10.max)+'%)'],[Math.round(S.fall.maxdeg)+'°','Steepest within 12 m of the line'],[S.hdiff!=null?S.hdiff.toFixed(1)+' m':'–','Largest gap between OpenSkiMap\'s elevations and the lidar']].map(f=>'<div class="fig1"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
+  $('#dFigs').innerHTML=[[S.osm?Math.round(S.osm.maxdeg)+'°':'–','OpenSkiMap steepest 25 m step'+(S.osm?' ('+Math.round(S.osm.max)+'%)':'')],[Math.round(S.l10.maxdeg)+'°','Steepest 25 m on the lidar ('+Math.round(S.l10.max)+'%)'],[Math.round(S.fall.maxdeg)+'°','Steepest within 12 m of the line'],[S.hdiff!=null?S.hdiff.toFixed(1)+' m':'–','Largest gap between OpenSkiMap\'s elevations and the lidar']].map(f=>'<div class="fig1"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
   $('#lineView').hidden=false;$('#areaView').hidden=true;$('#subL').textContent=MODES[mode];$('#dNote').textContent=DET?noteFor():'Loading…';
   document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));panels.forEach(p=>p.draw());drawG()}
  else{const A=S.area;$('#dMeta').textContent='OpenSkiMap rating: '+(RN[r.rating]||r.rating)+'. Area run, '+(r.area/1e4).toFixed(1)+' ha, '+nf(r.top)+' → '+nf(r.bot)+' m. OSM '+r.way.join(', ')+'.';

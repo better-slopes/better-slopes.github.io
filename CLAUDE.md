@@ -9,8 +9,9 @@ Breckenridge is the first resort. Method and rebuild steps: `pipeline/README.md`
 - Colour scale for our own (lidar) views, by grade = drop ÷ horizontal distance:
   Grey <5% · Green 5–25% · Blue 25–40% · Black 40–75% · **Red ≥75%** (the Red rule is ours).
   Keep it in `UPDATED_SCALE` in `pipeline/build_area.py` and `pipeline/build_run.py`.
-- Default lidar grading: a 10 m window sliding 1 m at a time along OpenSkiMap's run line,
-  elevation read from the raw 1 m DEM. Not fixed 10 m steps (leftover end steps mislead).
+- Default lidar grading: a 25 m window sliding 1 m at a time along OpenSkiMap's run line
+  (`WINDOW` in `pipeline/build_area.py`; was 10 m until the user chose 25 m), elevation read
+  from the raw 1 m DEM. Not fixed steps (leftover end steps mislead).
 - The "OpenSkiMap" view must reproduce openskimap.org exactly: use its stored elevation profile
   from api.openskimap.org and the ported method in `pipeline/openskimap_method.py`, on
   OpenSkiMap's own North American scale (Black to 100%, Orange above). Do not apply Red there.
